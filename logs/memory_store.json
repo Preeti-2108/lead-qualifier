@@ -1,0 +1,51 @@
+{
+  "total_leads_processed": 3,
+  "hot_count": 1,
+  "warm_count": 1,
+  "cold_count": 1,
+  "patterns": {
+    "hot_designations": [
+      "Chief Information Security Officer"
+    ],
+    "warm_designations": [
+      "Head of Information Security"
+    ],
+    "cold_designations": [
+      "Junior Developer"
+    ],
+    "hot_companies": [
+      "Microsoft"
+    ],
+    "common_buying_signals": [
+      "Interest in Enterprise Cybersecurity Platform was explicitly expressed.",
+      "Microsoft is making significant ongoing investments in advanced security capabilities (mention of Secure Future Initiative, system updates, and benchmarking new AI-powered security tools)."
+    ]
+  },
+  "leads_history": [
+    {
+      "name": "John Smith",
+      "company": "Microsoft",
+      "designation": "Chief Information Security Officer",
+      "category": "HOT",
+      "score": 100,
+      "timestamp": "2026-06-03T18:18:14.624843"
+    },
+    {
+      "name": "Sarah Johnson",
+      "company": "Accenture",
+      "designation": "Head of Information Security",
+      "category": "WARM",
+      "score": 65,
+      "timestamp": "2026-06-03T18:18:14.654145"
+    },
+    {
+      "name": "Mike Peters",
+      "company": "Small Startup Inc",
+      "designation": "Junior Developer",
+      "category": "COLD",
+      "score": 25,
+      "timestamp": "2026-06-03T18:18:14.670083"
+    }
+  ],
+  "last_updated": "2026-06-03T18:18:14.670083"
+}

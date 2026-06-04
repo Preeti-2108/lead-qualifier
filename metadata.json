@@ -1,0 +1,28 @@
+{
+  "project_name": "AI Lead Qualification System",
+  "team_name": "Preeti Sharma",
+  "problem_statement": 18,
+  "problem_title": "Customer Experience Intelligence",
+  "difficulty": "Medium",
+  "frameworks": ["LangGraph", "FastAPI"],
+  "models_used": ["gpt-4.1", "gpt-5.1"],
+  "compass_integrated": true,
+  "agents": [
+    "Ingestion Agent",
+    "Research Agent",
+    "Competitor Intelligence Agent",
+    "Predictive Conversation Simulation Agent",
+    "Scoring Agent",
+    "Output Router Agent"
+  ],
+  "agent_collaboration": {
+    "pattern": "LangGraph StateGraph with shared state, quality review gates, and retry loops",
+    "feedback_loops": true,
+    "shared_memory": true,
+    "conditional_routing": true,
+    "retry_on_low_quality": true
+  },
+  "run_command": "python run.py",
+  "api_port": 8000,
+  "sample_mode_supported": true
+}

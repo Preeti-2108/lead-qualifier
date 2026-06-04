@@ -1,0 +1,496 @@
+2026-06-03 18:17:10,224 - [Main] - ============================================================
+2026-06-03 18:17:10,224 - [Main] - AI LEAD QUALIFICATION SYSTEM STARTED
+2026-06-03 18:17:10,224 - [Main] - ============================================================
+2026-06-03 18:17:10,224 - [Main] - Step 1: Starting Lead Ingestion
+2026-06-03 18:17:10,224 - [Agent1-Ingestion] - === Agent 1 Started: Lead Ingestion ===
+2026-06-03 18:17:10,790 - [Agent1-Ingestion] - Successfully read 3 rows from Excel
+2026-06-03 18:17:10,790 - [Agent1-Ingestion] - Columns found: ['name', 'company', 'email', 'phone', 'product_interest', 'source', 'designation', 'budget', 'timeline']
+2026-06-03 18:17:10,805 - [Agent1-Ingestion] - Lead ingested: John Smith from Microsoft
+2026-06-03 18:17:10,805 - [Agent1-Ingestion] - Lead ingested: Sarah Johnson from Accenture
+2026-06-03 18:17:10,805 - [Agent1-Ingestion] - Lead ingested: Mike Peters from Small Startup Inc
+2026-06-03 18:17:10,805 - [Agent1-Ingestion] - === Agent 1 Complete: 3 leads ready for Agent 2 ===
+2026-06-03 18:17:10,805 - [Main] - Step 1 Complete: 3 leads ingested
+2026-06-03 18:17:10,820 - [Main] - Step 2: Starting Orchestration
+2026-06-03 18:17:10,820 - [Orchestrator] - === Orchestrator Started (LangGraph — Async Parallel) ===
+2026-06-03 18:17:10,820 - [Orchestrator] - Processing 3 leads in parallel
+2026-06-03 18:17:10,825 - [Orchestrator] - --- Processing Lead 1/3: John Smith from Microsoft ---
+2026-06-03 18:17:10,825 - [Orchestrator] - --- Processing Lead 2/3: Sarah Johnson from Accenture ---
+2026-06-03 18:17:10,825 - [Orchestrator] - --- Processing Lead 3/3: Mike Peters from Small Startup Inc ---
+2026-06-03 18:17:10,888 - [Orchestrator] - [Orchestrator] Sending John Smith to Research Agent
+2026-06-03 18:17:10,888 - [ResearchAgent] - === Research Agent Started for John Smith ===
+2026-06-03 18:17:10,888 - [Orchestrator] - [Orchestrator] Sending Sarah Johnson to Research Agent
+2026-06-03 18:17:10,888 - [ResearchAgent] - === Research Agent Started for Sarah Johnson ===
+2026-06-03 18:17:10,888 - [Orchestrator] - [Orchestrator] Sending Mike Peters to Research Agent
+2026-06-03 18:17:10,888 - [ResearchAgent] - === Research Agent Started for Mike Peters ===
+2026-06-03 18:17:11,902 - [ResearchAgent] - [ResearchAgent] Searching: John Smith Microsoft LinkedIn
+2026-06-03 18:17:11,902 - [ResearchAgent] - [ResearchAgent] Searching: Sarah Johnson Accenture LinkedIn
+2026-06-03 18:17:11,902 - [ResearchAgent] - [ResearchAgent] Searching: Mike Peters Small Startup Inc LinkedIn
+2026-06-03 18:17:12,415 - [primp] - response: https://grokipedia.com/api/typeahead?query=Sarah+Johnson+Accenture+LinkedIn&limit=1 200
+2026-06-03 18:17:12,465 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=John%20Smith%20Microsoft%20LinkedIn 200
+2026-06-03 18:17:12,481 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Mike%20Peters%20Small%20Startup%20Inc%20LinkedIn 200
+2026-06-03 18:17:12,582 - [primp] - response: https://grokipedia.com/api/typeahead?query=Mike+Peters+Small+Startup+Inc+LinkedIn&limit=1 200
+2026-06-03 18:17:12,674 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Sarah%20Johnson%20Accenture%20LinkedIn 200
+2026-06-03 18:17:12,785 - [primp] - response: https://grokipedia.com/api/typeahead?query=John+Smith+Microsoft+LinkedIn&limit=1 200
+2026-06-03 18:17:12,885 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:13,123 - [primp] - response: https://search.brave.com/search?q=John+Smith+Microsoft+LinkedIn&source=web 429
+2026-06-03 18:17:13,155 - [primp] - response: https://search.yahoo.com/search;_ylt=O6nwHA4jr2IMfRTw_MwPfRva;_ylu=MKKtcvHmqnCqC0Mx1gHnjflYdR2hjE56Xr7I6JBFTTwRTgE?p=Mike+Peters+Small+Startup+Inc+LinkedIn 200
+2026-06-03 18:17:13,675 - [primp] - response: https://search.yahoo.com/search;_ylt=DL2i4KjpEp0egUYQX2XD-BFN;_ylu=KNx_vb8HrmoSLMzMBySQEBr9P6JaumErGitLH4wh_TSq5TE?p=John+Smith+Microsoft+LinkedIn 200
+2026-06-03 18:17:13,907 - [primp] - response: https://yandex.com/search/site/?text=Sarah+Johnson+Accenture+LinkedIn&web=1&searchid=5954121 200
+2026-06-03 18:17:13,923 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Mike Peters Small Startup Inc LinkedIn
+2026-06-03 18:17:13,923 - [ResearchAgent] - [ResearchAgent] Searching: Small Startup Inc cybersecurity news 2026
+2026-06-03 18:17:13,939 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Sarah Johnson Accenture LinkedIn
+2026-06-03 18:17:13,939 - [ResearchAgent] - [ResearchAgent] Searching: Accenture cybersecurity news 2026
+2026-06-03 18:17:13,955 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+cybersecurity+news+2026&limit=1 200
+2026-06-03 18:17:14,032 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+cybersecurity+news+2026&limit=1 200
+2026-06-03 18:17:14,043 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20cybersecurity%20news%202026 200
+2026-06-03 18:17:14,204 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20cybersecurity%20news%202026 200
+2026-06-03 18:17:14,525 - [ResearchAgent] - [ResearchAgent] Found 3 results for: John Smith Microsoft LinkedIn
+2026-06-03 18:17:14,525 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft cybersecurity news 2026
+2026-06-03 18:17:14,635 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+cybersecurity+news+2026&limit=1 200
+2026-06-03 18:17:14,649 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20cybersecurity%20news%202026 200
+2026-06-03 18:17:14,696 - [primp] - response: https://www.startpage.com/ 200
+2026-06-03 18:17:15,370 - [primp] - response: https://www.startpage.com/sp/search 200
+2026-06-03 18:17:15,528 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Accenture cybersecurity news 2026
+2026-06-03 18:17:15,528 - [ResearchAgent] - [ResearchAgent] Searching: Accenture security breach incident 2026
+2026-06-03 18:17:15,626 - [primp] - response: https://www.mojeek.com/search?q=Small+Startup+Inc+cybersecurity+news+2026 200
+2026-06-03 18:17:15,771 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Small Startup Inc cybersecurity news 2026
+2026-06-03 18:17:15,771 - [ResearchAgent] - [ResearchAgent] Searching: Small Startup Inc security breach incident 2026
+2026-06-03 18:17:15,823 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+security+breach+incident+2026&limit=1 200
+2026-06-03 18:17:15,836 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20security%20breach%20incident%202026 200
+2026-06-03 18:17:15,881 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+security+breach+incident+2026&limit=1 200
+2026-06-03 18:17:15,897 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20security%20breach%20incident%202026 200
+2026-06-03 18:17:16,116 - [primp] - response: https://www.startpage.com/ 200
+2026-06-03 18:17:16,140 - [primp] - response: https://www.mojeek.com/search?q=Microsoft+cybersecurity+news+2026 200
+2026-06-03 18:17:16,140 - [primp] - response: https://search.yahoo.com/search;_ylt=n5JA31ZrG9iCyEfKDfB21SeK;_ylu=gg3wX-wOZRPkGQwcxtFHO4Nu7tJNsM2F8e-QOSw1SVe1MMA?p=Small+Startup+Inc+security+breach+incident+2026 200
+2026-06-03 18:17:16,284 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft cybersecurity news 2026
+2026-06-03 18:17:16,284 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft security breach incident 2026
+2026-06-03 18:17:16,396 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+security+breach+incident+2026&limit=1 200
+2026-06-03 18:17:16,412 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20security%20breach%20incident%202026 200
+2026-06-03 18:17:16,813 - [primp] - response: https://www.startpage.com/sp/search 200
+2026-06-03 18:17:16,852 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Small Startup Inc security breach incident 2026
+2026-06-03 18:17:16,852 - [ResearchAgent] - [ResearchAgent] Searching: Small Startup Inc hiring security jobs
+2026-06-03 18:17:16,869 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Accenture security breach incident 2026
+2026-06-03 18:17:16,869 - [ResearchAgent] - [ResearchAgent] Searching: Accenture hiring security jobs
+2026-06-03 18:17:16,885 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+hiring+security+jobs&limit=1 200
+2026-06-03 18:17:16,953 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+hiring+security+jobs&limit=1 200
+2026-06-03 18:17:16,968 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20hiring%20security%20jobs 200
+2026-06-03 18:17:17,025 - [primp] - response: https://www.google.com/search?q=Microsoft+security+breach+incident+2026&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-06-03 18:17:17,053 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft security breach incident 2026
+2026-06-03 18:17:17,053 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft hiring security jobs
+2026-06-03 18:17:17,174 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+hiring+security+jobs&limit=1 200
+2026-06-03 18:17:17,174 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:17,174 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20hiring%20security%20jobs 200
+2026-06-03 18:17:17,190 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20hiring%20security%20jobs 200
+2026-06-03 18:17:17,270 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:17,743 - [primp] - response: https://www.google.com/search?q=Microsoft+hiring+security+jobs&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-06-03 18:17:17,767 - [primp] - response: https://search.brave.com/search?q=Small+Startup+Inc+hiring+security+jobs&source=web 429
+2026-06-03 18:17:17,799 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft hiring security jobs
+2026-06-03 18:17:17,799 - [ResearchAgent] - [ResearchAgent] Sending 12 results to Compass for analysis
+2026-06-03 18:17:17,799 - [CompassClient] - [ResearchAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:18,521 - [primp] - response: https://www.mojeek.com/search?q=Accenture+hiring+security+jobs 200
+2026-06-03 18:17:18,664 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Accenture hiring security jobs
+2026-06-03 18:17:18,664 - [ResearchAgent] - [ResearchAgent] Sending 12 results to Compass for analysis
+2026-06-03 18:17:18,664 - [CompassClient] - [ResearchAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:18,797 - [primp] - response: https://yandex.com/search/site/?text=Small+Startup+Inc+hiring+security+jobs&web=1&searchid=7631949 200
+2026-06-03 18:17:18,845 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Small Startup Inc hiring security jobs
+2026-06-03 18:17:18,845 - [ResearchAgent] - [ResearchAgent] Sending 12 results to Compass for analysis
+2026-06-03 18:17:18,845 - [CompassClient] - [ResearchAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:22,794 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:22,818 - [CompassClient] - [ResearchAgent] Response received successfully
+2026-06-03 18:17:22,818 - [ResearchAgent] - [ResearchAgent] Analysis complete for Sarah Johnson
+2026-06-03 18:17:22,818 - [ResearchAgent] - [ResearchAgent] Decision maker: False
+2026-06-03 18:17:22,818 - [ResearchAgent] - [ResearchAgent] Confidence: 85/100
+2026-06-03 18:17:22,834 - [ResearchAgent] - [ResearchAgent] Urgency: High
+2026-06-03 18:17:22,834 - [ResearchAgent] - [ResearchAgent] Buying signals: ['Interest in cloud security solutions', 'Recent investments in AI-driven and continuous security platforms']
+2026-06-03 18:17:22,834 - [Orchestrator] - [Orchestrator] Reviewing research quality for Sarah Johnson
+2026-06-03 18:17:22,834 - [Orchestrator] - [Orchestrator] Reviewing research quality...
+2026-06-03 18:17:22,834 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:22,865 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:22,865 - [CompassClient] - [ResearchAgent] Response received successfully
+2026-06-03 18:17:22,865 - [ResearchAgent] - [ResearchAgent] Analysis complete for John Smith
+2026-06-03 18:17:22,865 - [ResearchAgent] - [ResearchAgent] Decision maker: True
+2026-06-03 18:17:22,865 - [ResearchAgent] - [ResearchAgent] Confidence: 80/100
+2026-06-03 18:17:22,865 - [ResearchAgent] - [ResearchAgent] Urgency: Medium
+2026-06-03 18:17:22,865 - [ResearchAgent] - [ResearchAgent] Buying signals: ['Expressed interest in Enterprise Cybersecurity Platform', 'Active engagement with security-related initiatives based on role and company priority']
+2026-06-03 18:17:22,865 - [Orchestrator] - [Orchestrator] Reviewing research quality for John Smith
+2026-06-03 18:17:22,865 - [Orchestrator] - [Orchestrator] Reviewing research quality...
+2026-06-03 18:17:22,865 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:23,157 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:23,157 - [CompassClient] - [ResearchAgent] Response received successfully
+2026-06-03 18:17:23,173 - [ResearchAgent] - [ResearchAgent] Analysis complete for Mike Peters
+2026-06-03 18:17:23,173 - [ResearchAgent] - [ResearchAgent] Decision maker: True
+2026-06-03 18:17:23,173 - [ResearchAgent] - [ResearchAgent] Confidence: 86/100
+2026-06-03 18:17:23,173 - [ResearchAgent] - [ResearchAgent] Urgency: Medium
+2026-06-03 18:17:23,173 - [ResearchAgent] - [ResearchAgent] Buying signals: ['Direct expressed interest in Basic Antivirus Software', 'Small business/startup context suggests pressing need for cost-effective, easy-to-deploy solutions']
+2026-06-03 18:17:23,173 - [Orchestrator] - [Orchestrator] Reviewing research quality for Mike Peters
+2026-06-03 18:17:23,173 - [Orchestrator] - [Orchestrator] Reviewing research quality...
+2026-06-03 18:17:23,173 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:25,796 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:25,796 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:25,796 - [Orchestrator] - [Orchestrator] research quality score: 78/100
+2026-06-03 18:17:25,796 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:25,796 - [Orchestrator] - [Orchestrator] Research approved — moving to Conversation Agent
+2026-06-03 18:17:25,811 - [Orchestrator] - [Orchestrator] Sending Sarah Johnson to Competitor Intelligence Agent
+2026-06-03 18:17:25,813 - [CompetitorAgent] - === Competitor Intelligence Agent Started for Sarah Johnson ===
+2026-06-03 18:17:25,813 - [CompetitorAgent] - [CompetitorAgent] Searching: Accenture cybersecurity tools vendors stack
+2026-06-03 18:17:26,148 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:26,148 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:26,148 - [Orchestrator] - [Orchestrator] research quality score: 72/100
+2026-06-03 18:17:26,148 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:26,148 - [Orchestrator] - [Orchestrator] Research approved — moving to Conversation Agent
+2026-06-03 18:17:26,148 - [Orchestrator] - [Orchestrator] Sending Mike Peters to Competitor Intelligence Agent
+2026-06-03 18:17:26,148 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+cybersecurity+tools+vendors+stack&limit=1 200
+2026-06-03 18:17:26,148 - [CompetitorAgent] - === Competitor Intelligence Agent Started for Mike Peters ===
+2026-06-03 18:17:26,148 - [CompetitorAgent] - [CompetitorAgent] Searching: Small Startup Inc cybersecurity tools vendors stack
+2026-06-03 18:17:26,199 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:26,199 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] research quality score: 55/100
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] Approved: False
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] Missing: ['Specific cybersecurity initiatives, projects, or tools currently in use', 'Defined budget or spending authority for cybersecurity solutions', 'Clear timeline for potential purchase or evaluation (e.g., next 3-6 months)', 'More concrete buying signals (e.g., RFP issued, current vendor dissatisfaction, active evaluation)', 'Validated contact information (email, phone, location)', 'Organizational context for security (e.g., team size, security org structure, key stakeholders)', 'Regulatory/compliance drivers relevant to Microsoft and this role', 'More evidence-based confirmation that John Smith is an actual Director of IT at Microsoft (not just assumed from role/title template)']
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] Reason: The record is largely assumption-based and lacks concrete, verifiable details on the prospect’s role, current security stack, budget, timeline, and explicit buying signals, so it is not strong enough to proceed in a qualified sales cycle.
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] Research quality low — sending back to Research Agent for retry
+2026-06-03 18:17:26,199 - [Orchestrator] - [Orchestrator] Sending John Smith to Research Agent
+2026-06-03 18:17:26,199 - [ResearchAgent] - === Research Agent Started for John Smith ===
+2026-06-03 18:17:26,199 - [ResearchAgent] - [ResearchAgent] Retry mode — searching with broader terms
+2026-06-03 18:17:26,199 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft cybersecurity
+2026-06-03 18:17:26,230 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20cybersecurity%20tools%20vendors%20stack 200
+2026-06-03 18:17:26,547 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+cybersecurity+tools+vendors+stack&limit=1 200
+2026-06-03 18:17:26,547 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+cybersecurity&limit=1 200
+2026-06-03 18:17:26,581 - [primp] - response: https://search.brave.com/search?q=Accenture+cybersecurity+tools+vendors+stack&source=web 429
+2026-06-03 18:17:26,648 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20cybersecurity%20tools%20vendors%20stack 200
+2026-06-03 18:17:26,797 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20cybersecurity 200
+2026-06-03 18:17:27,130 - [primp] - response: https://www.startpage.com/ 200
+2026-06-03 18:17:27,213 - [primp] - response: https://search.brave.com/search?q=Small+Startup+Inc+cybersecurity+tools+vendors+stack&source=web 429
+2026-06-03 18:17:27,580 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:27,715 - [primp] - response: https://www.startpage.com/sp/search 200
+2026-06-03 18:17:27,890 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:27,890 - [CompetitorAgent] - [CompetitorAgent] Searching: Accenture security software CrowdStrike Palo Alto Microsoft Defender
+2026-06-03 18:17:27,915 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+security+software+CrowdStrike+Palo+Alto+Microsoft+Defender&limit=1 200
+2026-06-03 18:17:27,946 - [primp] - response: https://yandex.com/search/site/?text=Microsoft+cybersecurity&web=1&searchid=4283470 200
+2026-06-03 18:17:27,975 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft cybersecurity
+2026-06-03 18:17:27,975 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft data breach security incident
+2026-06-03 18:17:27,999 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+data+breach+security+incident&limit=1 200
+2026-06-03 18:17:28,008 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20security%20software%20CrowdStrike%20Palo%20Alto%20Microsoft%20Defender 200
+2026-06-03 18:17:28,266 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20data%20breach%20security%20incident 200
+2026-06-03 18:17:28,590 - [primp] - response: https://yandex.com/search/site/?text=Small+Startup+Inc+cybersecurity+tools+vendors+stack&web=1&searchid=8396187 200
+2026-06-03 18:17:28,647 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:28,647 - [CompetitorAgent] - [CompetitorAgent] Searching: Small Startup Inc security software CrowdStrike Palo Alto Microsoft Defender
+2026-06-03 18:17:28,665 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+security+software+CrowdStrike+Palo+Alto+Microsoft+Defender&limit=1 200
+2026-06-03 18:17:28,783 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20security%20software%20CrowdStrike%20Palo%20Alto%20Microsoft%20Defender 200
+2026-06-03 18:17:28,931 - [primp] - response: https://www.google.com/search?q=Microsoft+data+breach+security+incident&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-06-03 18:17:29,378 - [primp] - response: https://www.startpage.com/ 200
+2026-06-03 18:17:29,517 - [primp] - response: https://www.mojeek.com/search?q=Accenture+security+software+CrowdStrike+Palo+Alto+Microsoft+Defender 200
+2026-06-03 18:17:29,541 - [primp] - response: https://search.yahoo.com/search;_ylt=M-D-CbtAhQvmsI9qvQ290nJs;_ylu=tQBpKkt1Yy80h9usCyLthqxPWjVh95OeEsgcl6knisQ6mL0?p=Microsoft+data+breach+security+incident 200
+2026-06-03 18:17:29,654 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:29,654 - [CompetitorAgent] - [CompetitorAgent] Searching: Accenture SIEM endpoint security platform
+2026-06-03 18:17:29,686 - [primp] - response: https://grokipedia.com/api/typeahead?query=Accenture+SIEM+endpoint+security+platform&limit=1 200
+2026-06-03 18:17:29,782 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Accenture%20SIEM%20endpoint%20security%20platform 200
+2026-06-03 18:17:29,929 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:30,065 - [primp] - response: https://www.startpage.com/sp/search 200
+2026-06-03 18:17:30,153 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft data breach security incident
+2026-06-03 18:17:30,153 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft CEO CTO CISO leadership
+2026-06-03 18:17:30,177 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+CEO+CTO+CISO+leadership&limit=1 200
+2026-06-03 18:17:30,195 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:30,195 - [CompetitorAgent] - [CompetitorAgent] Searching: Small Startup Inc SIEM endpoint security platform
+2026-06-03 18:17:30,209 - [primp] - response: https://grokipedia.com/api/typeahead?query=Small+Startup+Inc+SIEM+endpoint+security+platform&limit=1 200
+2026-06-03 18:17:30,322 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Small%20Startup%20Inc%20SIEM%20endpoint%20security%20platform 200
+2026-06-03 18:17:30,461 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20CEO%20CTO%20CISO%20leadership 200
+2026-06-03 18:17:30,517 - [primp] - response: https://search.yahoo.com/search;_ylt=6mw--g_S5pbB85gy9V77eILQ;_ylu=qpTtPnY6Ko8SZGDQQQFTN2XOzo1DS8FDyRC-qVnvRN-AKrw?p=Accenture+SIEM+endpoint+security+platform 200
+2026-06-03 18:17:30,696 - [primp] - response: https://search.yahoo.com/search;_ylt=H4Z2QubI-yPXZq9k8M8ssl7G;_ylu=EvcxTax7YUmJi2ox8Z6JmJqZE_dC7_hIX-vLa2o9HVyUcrM?p=Microsoft+CEO+CTO+CISO+leadership 200
+2026-06-03 18:17:31,344 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft CEO CTO CISO leadership
+2026-06-03 18:17:31,344 - [ResearchAgent] - [ResearchAgent] Sending 9 results to Compass for analysis
+2026-06-03 18:17:31,344 - [CompassClient] - [ResearchAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:31,795 - [primp] - response: https://www.mojeek.com/search?q=Small+Startup+Inc+SIEM+endpoint+security+platform 200
+2026-06-03 18:17:31,938 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:31,938 - [CompetitorAgent] - [CompetitorAgent] Sending 9 results to Compass for analysis
+2026-06-03 18:17:31,938 - [CompassClient] - [CompetitorAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:32,136 - [primp] - response: https://www.google.com/search?q=Accenture+SIEM+endpoint+security+platform&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-06-03 18:17:32,136 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:32,136 - [CompetitorAgent] - [CompetitorAgent] Sending 9 results to Compass for analysis
+2026-06-03 18:17:32,136 - [CompassClient] - [CompetitorAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:33,944 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:33,948 - [CompassClient] - [CompetitorAgent] Response received successfully
+2026-06-03 18:17:33,948 - [CompetitorAgent] - [CompetitorAgent] Analysis complete for Small Startup Inc
+2026-06-03 18:17:33,948 - [CompetitorAgent] - [CompetitorAgent] Current tools: ['Basic Antivirus Software']
+2026-06-03 18:17:33,948 - [CompetitorAgent] - [CompetitorAgent] Primary vendor: Unknown (likely Microsoft Defender or similar baseline AV)
+2026-06-03 18:17:33,948 - [CompetitorAgent] - [CompetitorAgent] Displacement risk: Low
+2026-06-03 18:17:33,948 - [CompetitorAgent] - [CompetitorAgent] Approach: Replace
+2026-06-03 18:17:33,948 - [CompetitorAgent] - === Competitor Intelligence Agent Complete for Small Startup Inc ===
+2026-06-03 18:17:33,948 - [Orchestrator] - [Orchestrator] Reviewing competitor quality for Mike Peters
+2026-06-03 18:17:33,948 - [Orchestrator] - [Orchestrator] Reviewing competitor quality...
+2026-06-03 18:17:33,948 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:34,008 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:34,009 - [CompassClient] - [ResearchAgent] Response received successfully
+2026-06-03 18:17:34,009 - [ResearchAgent] - [ResearchAgent] Analysis complete for John Smith
+2026-06-03 18:17:34,009 - [ResearchAgent] - [ResearchAgent] Decision maker: False
+2026-06-03 18:17:34,009 - [ResearchAgent] - [ResearchAgent] Confidence: 85/100
+2026-06-03 18:17:34,009 - [ResearchAgent] - [ResearchAgent] Urgency: High
+2026-06-03 18:17:34,009 - [ResearchAgent] - [ResearchAgent] Buying signals: ['Interest in Enterprise Cybersecurity Platform', 'Intense focus on Zero Trust and cloud-native modernization in official Microsoft resources']
+2026-06-03 18:17:34,011 - [Orchestrator] - [Orchestrator] Reviewing research quality for John Smith
+2026-06-03 18:17:34,011 - [Orchestrator] - [Orchestrator] Reviewing research quality...
+2026-06-03 18:17:34,011 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:35,066 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:35,066 - [CompassClient] - [CompetitorAgent] Response received successfully
+2026-06-03 18:17:35,066 - [CompetitorAgent] - [CompetitorAgent] Analysis complete for Accenture
+2026-06-03 18:17:35,066 - [CompetitorAgent] - [CompetitorAgent] Current tools: ['CrowdStrike Falcon', 'Microsoft Defender for Endpoint', 'Prisma SASE by Palo Alto Networks', 'Google Chronicle SIEM and SOAR']
+2026-06-03 18:17:35,066 - [CompetitorAgent] - [CompetitorAgent] Primary vendor: CrowdStrike
+2026-06-03 18:17:35,066 - [CompetitorAgent] - [CompetitorAgent] Displacement risk: Low
+2026-06-03 18:17:35,066 - [CompetitorAgent] - [CompetitorAgent] Approach: Complement
+2026-06-03 18:17:35,066 - [CompetitorAgent] - === Competitor Intelligence Agent Complete for Accenture ===
+2026-06-03 18:17:35,082 - [Orchestrator] - [Orchestrator] Reviewing competitor quality for Sarah Johnson
+2026-06-03 18:17:35,082 - [Orchestrator] - [Orchestrator] Reviewing competitor quality...
+2026-06-03 18:17:35,082 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:37,565 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:37,565 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] research quality score: 45/100
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Approved: False
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Missing: ["Prospect's accurate job title or role", "Direct evidence of the prospect's involvement in cybersecurity or buying decisions", 'Contact-level context (team, department, or function)', 'More specific, verifiable buying signals tied to this individual contact (not just the company)', 'Clarification whether this is the right contact or if a decision maker/champion should be identified instead']
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Reason: The research provides reasonable company-level cybersecurity context and urgency but lacks critical contact-level details, including the prospect's role and any clear indication of their influence on cybersecurity purchasing decisions. This prevents confident qualification of the opportunity.
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Research quality low — sending back to Research Agent for retry
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Research retries exhausted for John Smith — proceeding with LOW CONFIDENCE flag
+2026-06-03 18:17:37,565 - [Orchestrator] - [Orchestrator] Sending John Smith to Research Agent
+2026-06-03 18:17:37,565 - [ResearchAgent] - === Research Agent Started for John Smith ===
+2026-06-03 18:17:37,565 - [ResearchAgent] - [ResearchAgent] Retry mode — searching with broader terms
+2026-06-03 18:17:37,565 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft cybersecurity
+2026-06-03 18:17:37,668 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:37,668 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:37,673 - [Orchestrator] - [Orchestrator] competitor quality score: 70/100
+2026-06-03 18:17:37,673 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:37,673 - [Orchestrator] - [Orchestrator] Competitor intelligence approved — moving to Conversation Agent
+2026-06-03 18:17:37,673 - [Orchestrator] - [Orchestrator] Sending Mike Peters to Conversation Agent
+2026-06-03 18:17:37,673 - [ConversationAgent] - === Predictive Conversation Simulation Started for Mike Peters ===
+2026-06-03 18:17:37,673 - [ConversationAgent] - [ConversationAgent] Running combined question+simulation in single LLM call
+2026-06-03 18:17:37,673 - [CompassClient] - [ConversationAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:38,053 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+cybersecurity&limit=1 200
+2026-06-03 18:17:38,147 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20cybersecurity 200
+2026-06-03 18:17:38,655 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:38,655 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:38,655 - [Orchestrator] - [Orchestrator] competitor quality score: 88/100
+2026-06-03 18:17:38,655 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:38,655 - [Orchestrator] - [Orchestrator] Competitor intelligence approved — moving to Conversation Agent
+2026-06-03 18:17:38,655 - [Orchestrator] - [Orchestrator] Sending Sarah Johnson to Conversation Agent
+2026-06-03 18:17:38,655 - [ConversationAgent] - === Predictive Conversation Simulation Started for Sarah Johnson ===
+2026-06-03 18:17:38,655 - [ConversationAgent] - [ConversationAgent] Running combined question+simulation in single LLM call
+2026-06-03 18:17:38,655 - [CompassClient] - [ConversationAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:38,749 - [primp] - response: https://search.yahoo.com/search;_ylt=Q-umZnMSUypvKyiYTW8dPtk4;_ylu=wVam1lxdf4Bp2mganVo0dCXjHSeJpzPMT5e5ir2iSehjDGE?p=Microsoft+cybersecurity 200
+2026-06-03 18:17:39,376 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft cybersecurity
+2026-06-03 18:17:39,376 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft data breach security incident
+2026-06-03 18:17:39,399 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+data+breach+security+incident&limit=1 200
+2026-06-03 18:17:39,506 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20data%20breach%20security%20incident 200
+2026-06-03 18:17:39,698 - [httpx] - HTTP Request: POST https://html.duckduckgo.com/html/ "HTTP/2 202 Accepted"
+2026-06-03 18:17:40,422 - [primp] - response: https://www.google.com/search?q=Microsoft+data+breach+security+incident&filter=1&start=0&hl=en-US&lr=lang_en&cr=countryUS 200
+2026-06-03 18:17:41,646 - [primp] - response: https://yandex.com/search/site/?text=Microsoft+data+breach+security+incident&web=1&searchid=1560801 200
+2026-06-03 18:17:41,705 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft data breach security incident
+2026-06-03 18:17:41,705 - [ResearchAgent] - [ResearchAgent] Searching: Microsoft CEO CTO CISO leadership
+2026-06-03 18:17:41,721 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+CEO+CTO+CISO+leadership&limit=1 200
+2026-06-03 18:17:41,817 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20CEO%20CTO%20CISO%20leadership 200
+2026-06-03 18:17:42,565 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:42,565 - [CompassClient] - [ConversationAgent] Response received successfully
+2026-06-03 18:17:42,565 - [ConversationAgent] - [ConversationAgent] Actively looking: True
+2026-06-03 18:17:42,565 - [ConversationAgent] - [ConversationAgent] Budget confirmed: False
+2026-06-03 18:17:42,565 - [ConversationAgent] - [ConversationAgent] Budget amount: under board review
+2026-06-03 18:17:42,565 - [ConversationAgent] - [ConversationAgent] Timeline confirmed: False
+2026-06-03 18:17:42,580 - [ConversationAgent] - [ConversationAgent] Decision maker: True
+2026-06-03 18:17:42,580 - [ConversationAgent] - === Predictive Conversation Simulation Complete for Mike Peters ===
+2026-06-03 18:17:42,580 - [Orchestrator] - [Orchestrator] Reviewing conversation quality for Mike Peters
+2026-06-03 18:17:42,580 - [Orchestrator] - [Orchestrator] Reviewing conversation quality...
+2026-06-03 18:17:42,580 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:42,878 - [primp] - response: https://www.startpage.com/sp/captcha 200
+2026-06-03 18:17:43,845 - [primp] - response: https://www.startpage.com/sp/captcha 200
+2026-06-03 18:17:44,208 - [primp] - response: https://search.brave.com/search?q=Microsoft+CEO+CTO+CISO+leadership&source=web 429
+2026-06-03 18:17:45,042 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:45,042 - [CompassClient] - [ConversationAgent] Response received successfully
+2026-06-03 18:17:45,042 - [ConversationAgent] - [ConversationAgent] Actively looking: True
+2026-06-03 18:17:45,042 - [ConversationAgent] - [ConversationAgent] Budget confirmed: False
+2026-06-03 18:17:45,042 - [ConversationAgent] - [ConversationAgent] Budget amount: unclear
+2026-06-03 18:17:45,050 - [ConversationAgent] - [ConversationAgent] Timeline confirmed: True
+2026-06-03 18:17:45,050 - [ConversationAgent] - [ConversationAgent] Decision maker: False
+2026-06-03 18:17:45,050 - [ConversationAgent] - === Predictive Conversation Simulation Complete for Sarah Johnson ===
+2026-06-03 18:17:45,050 - [Orchestrator] - [Orchestrator] Reviewing conversation quality for Sarah Johnson
+2026-06-03 18:17:45,050 - [Orchestrator] - [Orchestrator] Reviewing conversation quality...
+2026-06-03 18:17:45,050 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:45,708 - [primp] - response: https://www.mojeek.com/search?q=Microsoft+CEO+CTO+CISO+leadership 200
+2026-06-03 18:17:45,849 - [ResearchAgent] - [ResearchAgent] Found 3 results for: Microsoft CEO CTO CISO leadership
+2026-06-03 18:17:45,849 - [ResearchAgent] - [ResearchAgent] Sending 9 results to Compass for analysis
+2026-06-03 18:17:45,849 - [CompassClient] - [ResearchAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:17:46,070 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:46,070 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:46,070 - [Orchestrator] - [Orchestrator] conversation quality score: 78/100
+2026-06-03 18:17:46,070 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:46,070 - [Orchestrator] - [Orchestrator] Conversation approved — moving to Scoring Agent
+2026-06-03 18:17:46,070 - [Orchestrator] - [Orchestrator] Sending Mike Peters to Scoring Agent
+2026-06-03 18:17:46,070 - [ScoringAgent] - === Scoring Agent Started for Mike Peters ===
+2026-06-03 18:17:46,070 - [ScoringAgent] - [ScoringAgent] \U0001f9e0 No previous memory — scoring from scratch
+2026-06-03 18:17:46,070 - [ScoringAgent] - [ScoringAgent] Sending all data to Compass for final scoring
+2026-06-03 18:17:46,070 - [CompassClient] - [ScoringAgent] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:48,084 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:48,084 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:48,084 - [Orchestrator] - [Orchestrator] conversation quality score: 78/100
+2026-06-03 18:17:48,084 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:17:48,084 - [Orchestrator] - [Orchestrator] Conversation approved — moving to Scoring Agent
+2026-06-03 18:17:48,092 - [Orchestrator] - [Orchestrator] Sending Sarah Johnson to Scoring Agent
+2026-06-03 18:17:48,092 - [ScoringAgent] - === Scoring Agent Started for Sarah Johnson ===
+2026-06-03 18:17:48,092 - [ScoringAgent] - [ScoringAgent] \U0001f9e0 No previous memory — scoring from scratch
+2026-06-03 18:17:48,092 - [ScoringAgent] - [ScoringAgent] Sending all data to Compass for final scoring
+2026-06-03 18:17:48,096 - [CompassClient] - [ScoringAgent] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:49,163 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:49,163 - [CompassClient] - [ResearchAgent] Response received successfully
+2026-06-03 18:17:49,163 - [ResearchAgent] - [ResearchAgent] Analysis complete for John Smith
+2026-06-03 18:17:49,163 - [ResearchAgent] - [ResearchAgent] Decision maker: False
+2026-06-03 18:17:49,163 - [ResearchAgent] - [ResearchAgent] Confidence: 80/100
+2026-06-03 18:17:49,163 - [ResearchAgent] - [ResearchAgent] Urgency: High
+2026-06-03 18:17:49,163 - [ResearchAgent] - [ResearchAgent] Buying signals: ['Interest in Enterprise Cybersecurity Platform was explicitly expressed.', 'Microsoft is making significant ongoing investments in advanced security capabilities (mention of Secure Future Initiative, system updates, and benchmarking new AI-powered security tools).']
+2026-06-03 18:17:49,179 - [Orchestrator] - [Orchestrator] Reviewing research quality for John Smith
+2026-06-03 18:17:49,179 - [Orchestrator] - [Orchestrator] Reviewing research quality...
+2026-06-03 18:17:49,179 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:17:50,928 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:50,928 - [CompassClient] - [ScoringAgent] Response received successfully
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] FINAL DECISION FOR Mike Peters
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Score: 25/100
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Category: COLD
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Designation: Junior
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Budget: Confirmed below $1M
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Timeline: No timeline
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Decision Maker: Unconfirmed
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Reasons: ['Designation is Junior Developer, which does not qualify for any decision-maker or seniority points.', '$5,000 budget is explicitly below $1,000,000, so no budget points are awarded.', "No specific, confirmed timeline within 3 months; despite interest before year-end, this does not meet the 'within 3 months' scoring or category rules."]
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] Action: Treat as a low-priority nurture lead: schedule an educational discovery call to understand environment and constraints, validate who actually owns security/IT purchasing, and, if a true decision maker is identified, create a new qualified opportunity with that contact.
+2026-06-03 18:17:50,928 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:17:50,928 - [ScoringAgent] - === Scoring Agent Complete for Mike Peters ===
+2026-06-03 18:17:50,928 - [Orchestrator] - [Orchestrator] Mike Peters classified as COLD with score 25/100
+2026-06-03 18:17:52,054 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:52,054 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] research quality score: 55/100
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Approved: False
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Missing: ["Prospect's specific title or role at the company", 'Direct evidence that John Smith has influence on cybersecurity purchasing decisions', 'Contact or engagement context (how/where interest in Enterprise Cybersecurity Platform was expressed)', 'More granular company security priorities or initiatives relevant to this prospect', 'Clarification whether the cited incidents directly impact this prospect’s team or responsibilities', 'Any timeline or trigger event linking recent incidents to an active buying cycle']
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Reason: The research has good company-level cybersecurity context and buying signals but lacks essential prospect-level details, including the contact’s title, role, and purchasing influence, making it insufficiently qualified to proceed.
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Research quality low — sending back to Research Agent for retry
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Research retries exhausted for John Smith — proceeding with LOW CONFIDENCE flag
+2026-06-03 18:17:52,054 - [Orchestrator] - [Orchestrator] Sending John Smith to Competitor Intelligence Agent
+2026-06-03 18:17:52,054 - [CompetitorAgent] - === Competitor Intelligence Agent Started for John Smith ===
+2026-06-03 18:17:52,054 - [CompetitorAgent] - [CompetitorAgent] Searching: Microsoft cybersecurity tools vendors stack
+2026-06-03 18:17:52,454 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+cybersecurity+tools+vendors+stack&limit=1 200
+2026-06-03 18:17:52,598 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20cybersecurity%20tools%20vendors%20stack 200
+2026-06-03 18:17:52,920 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:17:52,920 - [CompassClient] - [ScoringAgent] Response received successfully
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] FINAL DECISION FOR Sarah Johnson
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Score: 65/100
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Category: WARM
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Designation: Chief
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Budget: Unclear
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Timeline: Within 3 months
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Decision Maker: Confirmed
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Reasons: ['Designation is Head of Information Security, which per rules is treated as a decision maker and scores 20 points.', 'Timeline of 2–3 months is within 3 months, adding 20 points.', 'Lead is actively looking, adding 15 points, and there has been a recent ransomware incident, adding 10 points, for a total of 65.', 'Budget is not confirmed and amount is unclear, so budget_status is Unclear and we apply the 15-point bucket for budget approved but unclear.']
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] Action: Treat as a priority WARM lead: schedule a technical and business value discovery call with Sarah within the next week to map current stack, clarify budget range and internal procurement steps, and co-build a 2–3 month deployment plan that complements existing vendors.
+2026-06-03 18:17:52,920 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:17:52,920 - [ScoringAgent] - === Scoring Agent Complete for Sarah Johnson ===
+2026-06-03 18:17:52,920 - [Orchestrator] - [Orchestrator] Sarah Johnson classified as WARM with score 65/100
+2026-06-03 18:17:53,208 - [primp] - response: https://www.startpage.com/ 200
+2026-06-03 18:17:54,121 - [primp] - response: https://www.startpage.com/sp/search 200
+2026-06-03 18:17:54,285 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:54,285 - [CompetitorAgent] - [CompetitorAgent] Searching: Microsoft security software CrowdStrike Palo Alto Microsoft Defender
+2026-06-03 18:17:54,301 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+security+software+CrowdStrike+Palo+Alto+Microsoft+Defender&limit=1 200
+2026-06-03 18:17:54,429 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20security%20software%20CrowdStrike%20Palo%20Alto%20Microsoft%20Defender 200
+2026-06-03 18:17:55,892 - [primp] - response: https://www.mojeek.com/search?q=Microsoft+security+software+CrowdStrike+Palo+Alto+Microsoft+Defender 200
+2026-06-03 18:17:56,015 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:56,015 - [CompetitorAgent] - [CompetitorAgent] Searching: Microsoft SIEM endpoint security platform
+2026-06-03 18:17:56,035 - [primp] - response: https://grokipedia.com/api/typeahead?query=Microsoft+SIEM+endpoint+security+platform&limit=1 200
+2026-06-03 18:17:56,160 - [primp] - response: https://en.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Microsoft%20SIEM%20endpoint%20security%20platform 200
+2026-06-03 18:17:57,175 - [primp] - response: https://yandex.com/search/site/?text=Microsoft+SIEM+endpoint+security+platform&web=1&searchid=9348038 200
+2026-06-03 18:17:57,207 - [CompetitorAgent] - [CompetitorAgent] Found 3 results
+2026-06-03 18:17:57,207 - [CompetitorAgent] - [CompetitorAgent] Sending 9 results to Compass for analysis
+2026-06-03 18:17:57,207 - [CompassClient] - [CompetitorAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:18:00,056 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:00,056 - [CompassClient] - [CompetitorAgent] Response received successfully
+2026-06-03 18:18:00,056 - [CompetitorAgent] - [CompetitorAgent] Analysis complete for Microsoft
+2026-06-03 18:18:00,056 - [CompetitorAgent] - [CompetitorAgent] Current tools: ['Microsoft Defender XDR', 'Microsoft Defender for Endpoint', 'Microsoft Defender for Office 365', 'Azure Security Suite', 'Intune Suite']
+2026-06-03 18:18:00,056 - [CompetitorAgent] - [CompetitorAgent] Primary vendor: Microsoft
+2026-06-03 18:18:00,056 - [CompetitorAgent] - [CompetitorAgent] Displacement risk: Low
+2026-06-03 18:18:00,056 - [CompetitorAgent] - [CompetitorAgent] Approach: Complement
+2026-06-03 18:18:00,056 - [CompetitorAgent] - === Competitor Intelligence Agent Complete for Microsoft ===
+2026-06-03 18:18:00,056 - [Orchestrator] - [Orchestrator] Reviewing competitor quality for John Smith
+2026-06-03 18:18:00,056 - [Orchestrator] - [Orchestrator] Reviewing competitor quality...
+2026-06-03 18:18:00,056 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:18:03,233 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:03,233 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:18:03,233 - [Orchestrator] - [Orchestrator] competitor quality score: 80/100
+2026-06-03 18:18:03,233 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:18:03,233 - [Orchestrator] - [Orchestrator] Competitor intelligence approved — moving to Conversation Agent
+2026-06-03 18:18:03,233 - [Orchestrator] - [Orchestrator] Sending John Smith to Conversation Agent
+2026-06-03 18:18:03,233 - [ConversationAgent] - === Predictive Conversation Simulation Started for John Smith ===
+2026-06-03 18:18:03,233 - [ConversationAgent] - [ConversationAgent] Running combined question+simulation in single LLM call
+2026-06-03 18:18:03,233 - [CompassClient] - [ConversationAgent] Calling gpt-4.1 with 1 messages
+2026-06-03 18:18:08,521 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:08,521 - [CompassClient] - [ConversationAgent] Response received successfully
+2026-06-03 18:18:08,521 - [ConversationAgent] - [ConversationAgent] Actively looking: True
+2026-06-03 18:18:08,521 - [ConversationAgent] - [ConversationAgent] Budget confirmed: True
+2026-06-03 18:18:08,521 - [ConversationAgent] - [ConversationAgent] Budget amount: $2,000,000
+2026-06-03 18:18:08,521 - [ConversationAgent] - [ConversationAgent] Timeline confirmed: True
+2026-06-03 18:18:08,521 - [ConversationAgent] - [ConversationAgent] Decision maker: False
+2026-06-03 18:18:08,521 - [ConversationAgent] - === Predictive Conversation Simulation Complete for John Smith ===
+2026-06-03 18:18:08,521 - [Orchestrator] - [Orchestrator] Reviewing conversation quality for John Smith
+2026-06-03 18:18:08,521 - [Orchestrator] - [Orchestrator] Reviewing conversation quality...
+2026-06-03 18:18:08,529 - [CompassClient] - [Orchestrator] Calling gpt-5.1 with 1 messages
+2026-06-03 18:18:10,866 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:10,866 - [CompassClient] - [Orchestrator] Response received successfully
+2026-06-03 18:18:10,866 - [Orchestrator] - [Orchestrator] conversation quality score: 88/100
+2026-06-03 18:18:10,866 - [Orchestrator] - [Orchestrator] Approved: True
+2026-06-03 18:18:10,866 - [Orchestrator] - [Orchestrator] Conversation approved — moving to Scoring Agent
+2026-06-03 18:18:10,866 - [Orchestrator] - [Orchestrator] Sending John Smith to Scoring Agent
+2026-06-03 18:18:10,866 - [Orchestrator] - [Orchestrator] Scoring John Smith with LOW CONFIDENCE flag set
+2026-06-03 18:18:10,866 - [ScoringAgent] - === Scoring Agent Started for John Smith ===
+2026-06-03 18:18:10,866 - [ScoringAgent] - [ScoringAgent] \U0001f9e0 No previous memory — scoring from scratch
+2026-06-03 18:18:10,866 - [ScoringAgent] - [ScoringAgent] Sending all data to Compass for final scoring
+2026-06-03 18:18:10,866 - [CompassClient] - [ScoringAgent] Calling gpt-5.1 with 1 messages
+2026-06-03 18:18:14,624 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:14,624 - [CompassClient] - [ScoringAgent] Response received successfully
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] FINAL DECISION FOR John Smith
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Score: 100/100
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Category: HOT
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Designation: Chief
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Budget: Confirmed above $1M
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Timeline: Within 3 months
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Decision Maker: Confirmed
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Reasons: ['Designation is Chief Information Security Officer, which qualifies as Chief/CISO level and a confirmed decision maker per override rules (+30 points).', 'Budget is explicitly confirmed at $2,000,000, which is above $1M (+25 points).', 'Timeline is deployment within 1 month, which is within 3 months (+20 points), and the lead is actively looking (+15 points) with recent security incidents (+10 points), bringing the total score to 100.']
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] Action: Engage immediately to schedule a technical and commercial workshop with the CISO and security architecture team this week, finalize a 30-day deployment plan, and move to a formal proposal and security validation (POC or pilot) within the next 1–2 weeks to lock in budget and timeline.
+2026-06-03 18:18:14,624 - [ScoringAgent] - [ScoringAgent] ==================================================
+2026-06-03 18:18:14,624 - [ScoringAgent] - === Scoring Agent Complete for John Smith ===
+2026-06-03 18:18:14,624 - [Orchestrator] - [Orchestrator] John Smith classified as HOT with score 100/100
+2026-06-03 18:18:14,624 - [Orchestrator] - [Orchestrator] All 3 leads processed in 63.8s (parallel)
+2026-06-03 18:18:14,624 - [MemoryStore] - [MemoryStore] Recorded John Smith \u2192 HOT | Total: 1
+2026-06-03 18:18:14,638 - [MemoryStore] - [MemoryStore] \U0001f4da Memory updated — HOT patterns: ['Chief Information Security Officer'] | WARM patterns: []
+2026-06-03 18:18:14,657 - [MemoryStore] - [MemoryStore] Recorded Sarah Johnson \u2192 WARM | Total: 2
+2026-06-03 18:18:14,657 - [MemoryStore] - [MemoryStore] \U0001f4da Memory updated — HOT patterns: ['Chief Information Security Officer'] | WARM patterns: ['Head of Information Security']
+2026-06-03 18:18:14,673 - [MemoryStore] - [MemoryStore] Recorded Mike Peters \u2192 COLD | Total: 3
+2026-06-03 18:18:14,673 - [MemoryStore] - [MemoryStore] \U0001f4da Memory updated — HOT patterns: ['Chief Information Security Officer'] | WARM patterns: ['Head of Information Security']
+2026-06-03 18:18:14,673 - [Orchestrator] - === Orchestrator Complete ===
+2026-06-03 18:18:14,673 - [Orchestrator] - HOT: 1 | WARM: 1 | COLD: 1 | Time: 63.8s
+2026-06-03 18:18:14,673 - [Main] - Step 2 Complete: All leads processed
+2026-06-03 18:18:14,673 - [Main] - Step 3: Starting Output Routing
+2026-06-03 18:18:14,673 - [OutputRouter] - === Output Router Started ===
+2026-06-03 18:18:14,673 - [OutputRouter] - [OutputRouter] Saved 1 HOT leads to output_examples/hot_leads_20260603_181814.json
+2026-06-03 18:18:14,673 - [OutputRouter] - [OutputRouter] Saved 1 WARM leads to output_examples/warm_leads_20260603_181814.json
+2026-06-03 18:18:14,673 - [OutputRouter] - [OutputRouter] Saved 1 COLD leads to output_examples/cold_leads_20260603_181814.json
+2026-06-03 18:18:14,673 - [OutputRouter] - [OutputRouter] Generating AI email for John Smith at Microsoft
+2026-06-03 18:18:14,673 - [CompassClient] - [OutputRouter] Calling gpt-4.1 with 1 messages
+2026-06-03 18:18:19,432 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:19,432 - [CompassClient] - [OutputRouter] Response received successfully
+2026-06-03 18:18:19,432 - [OutputRouter] - [OutputRouter] AI email saved for John Smith at Microsoft \u2192 output_examples/emails/HOT_Microsoft_John_Smith.txt
+2026-06-03 18:18:19,432 - [OutputRouter] - [OutputRouter] WARM lead Sarah Johnson at Accenture — generating nurture email
+2026-06-03 18:18:19,432 - [CompassClient] - [OutputRouter] Calling gpt-4.1 with 1 messages
+2026-06-03 18:18:22,077 - [httpx] - HTTP Request: POST https://api.core42.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-03 18:18:22,077 - [CompassClient] - [OutputRouter] Response received successfully
+2026-06-03 18:18:22,084 - [OutputRouter] - [OutputRouter] WARM nurture email saved \u2192 output_examples/emails/WARM_Accenture_Sarah_Johnson_20260603_181814.txt
+2026-06-03 18:18:22,084 - [OutputRouter] - [OutputRouter] COLD lead Mike Peters at Small Startup Inc — stays in CRM for nurturing
+2026-06-03 18:18:22,084 - [OutputRouter] - === Output Router Complete ===
+2026-06-03 18:18:22,084 - [OutputRouter] - Files saved: 3
+2026-06-03 18:18:22,084 - [OutputRouter] - Emails generated: 2
+2026-06-03 18:18:22,084 - [Main] - Step 3 Complete: Outputs saved
+2026-06-03 18:18:22,084 - [Main] - ============================================================
+2026-06-03 18:18:22,084 - [Main] - AI LEAD QUALIFICATION SYSTEM COMPLETE
+2026-06-03 18:18:22,084 - [Main] - HOT:  1
+2026-06-03 18:18:22,084 - [Main] - WARM: 1
+2026-06-03 18:18:22,084 - [Main] - COLD: 1
+2026-06-03 18:18:22,084 - [Main] - ============================================================

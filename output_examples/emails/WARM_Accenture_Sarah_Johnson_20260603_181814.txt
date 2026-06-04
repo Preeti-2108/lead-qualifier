@@ -1,0 +1,17 @@
+TO: Sarah Johnson <sarah@accenture.com>  
+FROM: sales@yourcompany.com  
+SUBJECT: Exploring Practical AI-Driven Security Strategies
+
+Hi Sarah,
+
+I hope your week is going well. I’ve been thinking about our recent conversation on the challenges posed by sophisticated ransomware threats and the push towards continuous, AI-driven testing. Many security teams are in a similar place right now, especially after high-profile events like the recent LockBit incidents.
+
+I wanted to share this brief case study where a Fortune 100 company improved their incident response and reduced exposure using a layered approach to cloud and AI-powered offensive security. I thought you might find the strategies useful as you evaluate the next steps in your security roadmap. Let me know if you’d like the full details, or if there’s a specific area you’d like to dive deeper into.
+
+If it’s helpful, I’m happy to set up a quick call next week with one of our technical consultants to map out your current environment and see how others in your shoes are approaching budget planning and implementation. Would that be of interest, or is there another direction you’re considering for your team’s priorities?
+
+Best regards,  
+[Your Name]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AI-generated nurture email | 2026-06-03 18:18:22 UAE Time

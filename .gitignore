@@ -1,0 +1,13 @@
+.env
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+test_compass.py
