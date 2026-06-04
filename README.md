@@ -92,7 +92,7 @@ This is a **predictive simulation** — responses are AI-predicted from the lead
 
 The `key_answers` output carries a `"simulated": true` flag so downstream agents and the scoring system are always aware of the data source.
 
-Example transcript excerpt (from `output_examples/hot_leads.json`):
+Example transcript excerpt (from `output_examples/hot_leads_20260603_181814.json`):
 ```
 Agent: "Given your high-profile breaches, what are the most critical gaps 
         in your current threat detection process?"
@@ -140,6 +140,18 @@ docker run -p 8000:8000 --env-file .env lead-qualifier
 
 ---
 
+## Input Examples
+
+This system is purpose-built for **cybersecurity sales qualification**. All prompts, scoring weights, and competitor intelligence are domain-specific to cybersecurity.
+
+| File | Scenario | HOT | WARM | COLD |
+|---|---|---|---|---|
+| `sample_leads.xlsx` | Global cybersecurity | Microsoft CISO ($2M) | Accenture Head of InfoSec | Startup Junior Dev |
+| `uae_cybersecurity_leads.xlsx` | UAE cybersecurity | du Telecom CTO ($3.5M) | Etisalat Head of Cybersecurity | Dubai SME IT Executive |
+| `global_enterprise_leads.xlsx` | Global enterprise | Emirates NBD CISO ($5M) | Infosys Director of InfoSec | Local Startup Junior Dev |
+
+---
+
 ## API Usage
 
 ### POST /run
@@ -183,7 +195,10 @@ lead-qualifier/
 │   └── api.py                  # FastAPI endpoints
 ├── data/
 │   └── sample_leads.xlsx       # Sample input data
-├── input_examples/             # 3 sample input scenarios
+├── input_examples/             # 3 cybersecurity sector input scenarios
+│   ├── sample_leads.xlsx           # Global cybersecurity leads
+│   ├── uae_cybersecurity_leads.xlsx  # UAE cybersecurity leads
+│   └── global_enterprise_leads.xlsx  # Global enterprise cybersecurity leads
 ├── output_examples/            # 3 sample outputs + HOT emails
 │   └── emails/                 # Generated outreach emails
 ├── logs/
